@@ -15,4 +15,9 @@ class Task extends Model
     protected $casts = [
         'completed' => 'boolean',
     ];
+
+    public function notes()
+    {
+        return $this->morphMany(Note::class, 'noteable');
+    }
 }

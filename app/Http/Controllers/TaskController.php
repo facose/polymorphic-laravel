@@ -15,6 +15,13 @@ class TaskController extends Controller
         return view('tasks.index', compact('tasks'));
     }
 
+    public function show($id)
+    {
+        // Logic to display a single task
+        $task = Task::findOrFail($id);
+        return view('tasks.show', ['task' => $task]);
+    }
+
     public function create()
     {
         // Logic to show the form for creating a new task
